@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{name}} | {{tagline}}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style id="site-styles"></style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">🍺</span>
+        <div>
+          <span class="logo-name">{{name}}</span>
+          <span class="logo-tag">{{tagline}}</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a id="nav-whatsapp" href="https://wa.me/{{whatsapp}}" class="btn-nav" target="_blank">WhatsApp</a>
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+    </div>
+  </nav>
+
+  <section class="hero" id="inicio">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge">{{hero.badge}}</span>
+      <h1>{{hero.title}}</h1>
+      <p>{{hero.subtitle}}</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn-primary">Ver Menú</a>
+        <a id="hero-reserva" href="javascript:void(0)" onclick="openReserva()" class="btn-reserva">¡Hacé tu reserva acá!</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="nosotros">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <span class="section-badge">{{about.badge}}</span>
+          <h2>{{about.title}}</h2>
+          <p class="about-lead">{{about.lead}}</p>
+          <p>{{about.description}}</p>
+          <div class="about-features" id="about-features"></div>
+        </div>
+        <div class="about-image">
+          <div class="about-img-main"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <span class="section-badge center">{{menu.badge}}</span>
+      <h2 class="section-title">{{menu.title}}</h2>
+      
+      <div class="menu-tabs" id="menu-tabs"></div>
+
+      <div class="menu-grid" id="menu-grid"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-badge">{{contact.badge}}</span>
+          <h2>{{contact.title}}</h2>
+          <p>{{contact.description}}</p>
+          <div class="info-items">
+            <div class="info-item"><span class="info-icon">📍</span><div><strong>Dirección</strong><p id="contact-address"></p></div></div>
+            <div class="info-item"><span class="info-icon">📞</span><div><strong>Teléfono</strong><p id="contact-phone"></p></div></div>
+            <div class="info-item"><span class="info-icon">🕐</span><div><strong>Horario</strong><p id="contact-hours"></p></div></div>
+          </div>
+          <a id="contact-whatsapp" href="https://wa.me/5492644456391?text=Hola!%20Quiero%20hacer%20una%20reserva" class="btn-whatsapp" target="_blank">💬 Reservar por WhatsApp</a>
+        </div>
+        <div class="map-container" id="map-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><span class="logo-icon">🍺</span><span>{{name}}</span></div>
+          <p>{{footer.text}}</p>
+        </div>
+          <div class="footer-links">
+            <h4>Horarios</h4>
+            <p>Martes a Domingo: 19:00 - 03:00</p>
+          </div>
+          <div class="footer-links">
+            <h4>Contacto</h4>
+            <ul>
+              <li>Av. Libertador Gral. San Martín 1473</li>
+              <li>San Juan, Argentina</li>
+              <li>+54 9 264 445 6391</li>
+            </ul>
+            <div class="social-links" style="margin-top:1rem;display:flex;gap:1rem;font-size:1.3rem;">
+              <a href="https://www.instagram.com/barder.troya/" target="_blank">📸</a>
+              <a href="https://www.facebook.com/BarderTroya.SJ/" target="_blank">📘</a>
+            </div>
+          </div>
+      </div>
+      <div class="footer-bottom"><p>{{footer.copyright}}</p></div>
+    </div>
+  </footer>
+
+  <div id="reserva-modal" style="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;">
+    <div style="background:#1a1a2e;border-radius:16px;padding:2rem;width:90%;max-width:420px;color:#fff;font-family:Inter,sans-serif;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+        <h3 style="margin:0;font-size:1.3rem;">🍽️ Reservá tu mesa</h3>
+        <button onclick="closeReserva()" style="background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div>
+          <label style="font-size:.85rem;color:#aaa;display:block;margin-bottom:.3rem;">Fecha</label>
+          <input type="date" id="reserva-fecha" style="width:100%;padding:.7rem;border-radius:8px;border:none;background:#16213e;color:#fff;font-size:14px;">
+        </div>
+        <div>
+          <label style="font-size:.85rem;color:#aaa;display:block;margin-bottom:.3rem;">Hora</label>
+          <select id="reserva-hora" style="width:100%;padding:.7rem;border-radius:8px;border:none;background:#16213e;color:#fff;font-size:14px;">
+            <option value="">Elegí la hora</option>
+            <option value="19:00">19:00</option>
+            <option value="19:30">19:30</option>
+            <option value="20:00">20:00</option>
+            <option value="20:30">20:30</option>
+            <option value="21:00">21:00</option>
+            <option value="21:30">21:30</option>
+            <option value="22:00">22:00</option>
+            <option value="22:30">22:30</option>
+            <option value="23:00">23:00</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:.85rem;color:#aaa;display:block;margin-bottom:.3rem;">¿Cuántas personas?</label>
+          <select id="reserva-personas" style="width:100%;padding:.7rem;border-radius:8px;border:none;background:#16213e;color:#fff;font-size:14px;">
+            <option value="">Elegí cantidad</option>
+            <option value="1 persona">1 persona</option>
+            <option value="2 personas">2 personas</option>
+            <option value="3 personas">3 personas</option>
+            <option value="4 personas">4 personas</option>
+            <option value="5 personas">5 personas</option>
+            <option value="6 personas">6 personas</option>
+            <option value="7 personas">7 personas</option>
+            <option value="8 personas">8 personas</option>
+            <option value="Más de 8">Más de 8</option>
+          </select>
+        </div>
+        <button onclick="sendReserva()" style="width:100%;padding:.85rem;border-radius:8px;border:none;background:#25d366;color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin-top:.5rem;">💬 Reservar por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <a id="whatsapp-float" class="whatsapp-float" href="https://wa.me/5492644456391?text=Hola!%20Quiero%20hacer%20una%20reserva" target="_blank">💬</a>
+
+  <script>
+    const DATA = {
+  "name": "Bar Der Troya",
+  "tagline": "Resto Bar en plena Libertador",
+  "hero": {
+    "badge": "📍 De Martes a Domingo · 19 a 03 AM",
+    "title": "Bienvenido al Bar Der Troya",
+    "subtitle": "Resto Bar en plena Av. Libertador. Dj's en vivo, degustación de birras artesanales y la mejor vibra de San Juan."
+  },
+  "about": {
+    "badge": "Sobre Nosotros",
+    "title": "Una experiencia única en San Juan",
+    "lead": "El Bar Der Troya nació en plena Av. Libertador como el lugar perfecto para disfrutar de buena música, cervezas artesanales y momentos para compartir.",
+    "description": "De Martes a Domingo, nuestro espacio se transforma con Dj's en vivo, degustación de birras y un ambiente que te hace sentir en casa. Perfecto para relajarte después del día o arrancar la noche con la mejor compañía.",
+    "features": ["Dj's en Vivo", "Degustación de Birras", "Patio al aire libre", "Música y buena onda", "Ambiente premium", "Noches inolvidables"]
+  },
+  "menu": {
+    "badge": "Nuestro Menú",
+    "title": "Descubrí nuestras especialidades",
+    "drinks": [
+      { "name": "Degustación de Birras", "description": "Variedad de cervezas artesanales", "price": "Consultar" },
+      { "name": "Mojito Clásico", "description": "Ron, menta, limón y soda", "price": "Consultar" },
+      { "name": "Old Fashioned", "description": "Bourbon, azúcar, Angostura", "price": "Consultar" },
+      { "name": "Negroni", "description": "Gin, Campari, vermut rojo", "price": "Consultar" },
+      { "name": "Piña Colada", "description": "Ron, crema de coco, piña", "price": "Consultar" },
+      { "name": "Caipirinha", "description": "Cachaça, lima, azúcar", "price": "Consultar" },
+      { "name": "Spritz de Aperol", "description": "Aperol, prosecco, soda", "price": "Consultar" },
+      { "name": "Vino de la Casa", "description": "Tinto o blanco", "price": "Consultar" }
+    ],
+    "food": [
+      { "name": "Papas Bravas", "description": "Con salsa picante y alioli", "price": "Consultar" },
+      { "name": "Nachos Supreme", "description": "Tortillas, queso, guacamole, crema", "price": "Consultar" },
+      { "name": "Alitas BBQ", "description": "Con salsa barbacoa", "price": "Consultar" },
+      { "name": "Hamburguesa Clásica", "description": "Carne, lechuga, tomate, queso", "price": "Consultar" },
+      { "name": "Hamburguesa Especial", "description": "Doble carne, bacon, huevo", "price": "Consultar" },
+      { "name": "Pizza Margherita", "description": "Mozzarella, tomate, albahaca", "price": "Consultar" },
+      { "name": "Pizza Pepperoni", "description": "Mozzarella y pepperoni", "price": "Consultar" },
+      { "name": "Tacos al Pastor", "description": "Con guacamole", "price": "Consultar" }
+    ]
+  },
+  "contact": {
+    "badge": "Contacto",
+    "title": "Reservá tu mesa",
+    "description": "¿Venís con amigos o pareja? Reservá por WhatsApp y te asegurás tu lugar.",
+    "phone": "+54 9 264 445 6391",
+    "address": "Av. Libertador Gral. San Martín 1473",
+    "city": "San Juan, Argentina",
+    "hours": "Martes a Domingo: 19:00 - 03:00",
+    "mapEmbed": "https://www.google.com/maps?q=Av.+Libertador+Gral.+San+Martín+1473,+San+Juan,+Argentina&output=embed"
+  },
+  "whatsapp": "5492644456391",
+  "social": {
+    "instagram": "https://www.instagram.com/barder.troya/",
+    "facebook": "https://www.facebook.com/BarderTroya.SJ/"
+  },
+  "footer": {
+    "text": "Resto Bar en plena Av. Libertador. Dj's en vivo, degustación de birras y la mejor vibra de San Juan.",
+    "hours": "Martes a Domingo: 19:00 - 03:00",
+    "copyright": "© 2024 Bar Der Troya. Todos los derechos reservados."
+  },
+  "colors": {
+    "primary": "#1a1a2e",
+    "primaryLight": "#16213e",
+    "accent": "#e94560",
+    "dark": "#0f0f1a"
+  },
+  "settings": {
+    "navWhatsapp": true,
+    "heroReserva": true,
+    "contactWhatsapp": true,
+    "floatingWhatsapp": true
+  }
+}
+;
+
+    let currentCategory = 'drinks';
+
+    function render() {
+      const d = DATA;
+
+      document.title = d.name + ' | ' + d.tagline;
+      document.querySelector('.logo-name').textContent = d.name;
+      document.querySelector('.logo-tag').textContent = d.tagline;
+      document.querySelector('.btn-nav').textContent = 'WhatsApp';
+
+      const hasWhatsapp = d.whatsapp && d.whatsapp.trim() !== '';
+      const s = d.settings || {};
+      const waUrl = hasWhatsapp ? 'https://wa.me/' + d.whatsapp + '?text=Hola!%20Quiero%20hacer%20una%20reserva' : '';
+      const navWa = document.getElementById('nav-whatsapp');
+      const heroReserva = document.getElementById('hero-reserva');
+      const contactWa = document.getElementById('contact-whatsapp');
+      const floatWa = document.getElementById('whatsapp-float');
+      if (navWa) navWa.style.display = (hasWhatsapp && s.navWhatsapp !== false) ? '' : 'none';
+      if (navWa && hasWhatsapp) navWa.href = waUrl;
+      if (heroReserva) heroReserva.style.display = s.heroReserva !== false ? '' : 'none';
+      if (contactWa) { contactWa.style.display = (hasWhatsapp && s.contactWhatsapp !== false) ? '' : 'none'; if (hasWhatsapp) contactWa.href = waUrl; }
+      if (floatWa) { floatWa.style.display = (hasWhatsapp && s.floatingWhatsapp !== false) ? '' : 'none'; if (hasWhatsapp) floatWa.href = waUrl; }
+
+      document.querySelector('.hero-badge').textContent = d.hero.badge;
+      document.querySelector('.hero h1').textContent = d.hero.title;
+      document.querySelector('.hero p').textContent = d.hero.subtitle;
+      document.querySelector('.hero-buttons a:first-child').textContent = 'Ver Menú';
+      document.querySelector('.hero-buttons a:last-child').textContent = 'Reservar Mesa';
+
+      document.querySelector('.about .section-badge').textContent = d.about.badge;
+      document.querySelector('.about h2').textContent = d.about.title;
+      document.querySelector('.about-lead').textContent = d.about.lead;
+      document.querySelector('.about-content > p:nth-of-type(2)').textContent = d.about.description;
+      document.getElementById('about-features').innerHTML = d.about.features.map(f =>
+        '<div class="feature"><span class="feature-icon">✓</span><span>' + f + '</span></div>'
+      ).join('');
+
+      document.querySelector('.menu-section .section-badge').textContent = d.menu.badge;
+      document.querySelector('.menu-section .section-title').textContent = d.menu.title;
+
+      const categoryIcons = { drinks: '🍺', food: '🍔', cocktails: '🍸', nonAlcoholic: '🧃', snacks: '🍿', desserts: '🍰', wine: '🍷', spirits: '🥃', beer: '🍻', coffee: '☕', juices: '🥤', shots: '🔥' };
+      const categoryLabels = { drinks: 'Bebidas', food: 'Comidas', cocktails: 'Cocktails', nonAlcoholic: 'Sin Alcohol', snacks: 'Snacks', desserts: 'Postres', wine: 'Vinos', spirits: 'Destilados', beer: 'Cervezas', coffee: 'Café', juices: 'Jugos', shots: 'Shots' };
+      const tabsEl = document.getElementById('menu-tabs');
+      const menuCategories = Object.keys(d.menu).filter(k => !['badge', 'title'].includes(k));
+      tabsEl.innerHTML = menuCategories.map((cat, i) =>
+        '<button class="menu-tab' + (i === 0 ? ' active' : '') + '" onclick="showMenuCategory(\'' + cat + '\')">' + (categoryIcons[cat] || '📋') + ' ' + (categoryLabels[cat] || cat) + '</button>'
+      ).join('');
+
+      showMenuCategory(menuCategories[0] || 'drinks');
+
+      document.querySelector('.contact .section-badge').textContent = d.contact.badge;
+      document.querySelector('.contact h2').textContent = d.contact.title;
+      document.querySelector('.contact-info > p').textContent = d.contact.description;
+      document.getElementById('contact-address').textContent = d.contact.address + '\n' + d.contact.city;
+      document.getElementById('contact-phone').textContent = d.contact.phone;
+      document.getElementById('contact-hours').textContent = d.contact.hours;
+
+      if (d.contact.mapEmbed) {
+        document.getElementById('map-container').innerHTML = '<iframe src="' + d.contact.mapEmbed + '" width="100%" height="400" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>';
+      }
+
+      document.querySelector('.footer-logo span:last-child').textContent = d.name;
+      document.querySelector('.footer-brand > p').textContent = d.footer.text;
+      document.querySelector('.footer-bottom p').textContent = d.footer.copyright;
+
+      let socialHtml = '';
+      if (d.social?.instagram) socialHtml += '<a href="' + d.social.instagram + '" target="_blank">📸</a>';
+      if (d.social?.facebook) socialHtml += '<a href="' + d.social.facebook + '" target="_blank">📘</a>';
+      const socialEl = document.querySelector('.social-links');
+      if (socialEl) socialEl.innerHTML = socialHtml;
+
+      const style = document.getElementById('site-styles');
+      style.textContent = '*{margin:0;padding:0;box-sizing:border-box}:root{--primary:' + d.colors.primary + ';--primary-light:' + d.colors.primaryLight + ';--accent:' + d.colors.accent + ';--dark:' + d.colors.dark + ';--text:#333;--text-light:#666;--bg-light:#f8f9fa;--white:#fff}html{scroll-behavior:smooth}body{font-family:"Inter",sans-serif;color:var(--text);line-height:1.6}.container{max-width:1200px;margin:0 auto;padding:0 1.5rem}.navbar{position:fixed;top:0;left:0;right:0;background:rgba(13,27,42,.95);backdrop-filter:blur(10px);z-index:1000;padding:1rem 0;transition:all .3s}.navbar.scrolled{padding:.5rem 0;background:rgba(13,27,42,.98)}.nav-container{max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}.logo-icon{font-size:1.8rem}.logo-name{font-family:"Playfair Display",serif;font-size:1.3rem;color:#fff;font-weight:700;display:block}.logo-tag{font-size:.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px}.nav-links{display:flex;list-style:none;gap:2rem}.nav-links a{color:#fff;text-decoration:none;font-size:.9rem;transition:color .3s}.nav-links a:hover{color:var(--accent)}.btn-nav{background:var(--accent);color:#fff;padding:.6rem 1.25rem;border-radius:4px;text-decoration:none;font-weight:600;font-size:.85rem;transition:background .3s}.btn-nav:hover{opacity:.9}.mobile-menu{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}.hero{min-height:100vh;background:linear-gradient(135deg,var(--dark),var(--primary));display:flex;align-items:center;position:relative}.hero-overlay{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1600") center/cover;opacity:.3}.hero-content{position:relative;max-width:700px;padding:8rem 1.5rem 4rem;margin:0 auto;text-align:center}.hero-badge{display:inline-block;background:rgba(255,255,255,.1);color:var(--accent);padding:.5rem 1rem;border-radius:20px;font-size:.85rem;font-weight:500;margin-bottom:1.5rem;border:1px solid rgba(255,255,255,.2)}.hero h1{font-family:"Playfair Display",serif;font-size:3.5rem;color:#fff;line-height:1.2;margin-bottom:1.5rem}.hero p{color:rgba(255,255,255,.8);font-size:1.15rem;margin-bottom:2rem;line-height:1.8}.hero-buttons{display:flex;gap:1rem;justify-content:center}.btn-primary{background:var(--accent);color:#fff;padding:1rem 2rem;border-radius:4px;text-decoration:none;font-weight:600;display:inline-block;transition:all .3s;border:none;cursor:pointer;font-size:1rem}.btn-primary:hover{opacity:.9;transform:translateY(-2px)}.btn-outline{background:transparent;color:#fff;padding:1rem 2rem;border:2px solid #fff;border-radius:4px;text-decoration:none;font-weight:600;display:inline-block;transition:all .3s}.btn-outline:hover{background:#fff;color:var(--dark)}.btn-reserva{background:#25d366;color:#fff;padding:1rem 2rem;border-radius:4px;text-decoration:none;font-weight:600;display:inline-block;transition:all .3s;border:none;cursor:pointer;font-size:1rem}.btn-reserva:hover{background:#20bd5a;transform:translateY(-2px)}.section-badge{display:inline-block;color:var(--accent);font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;margin-bottom:.5rem}.section-badge.center{display:block;text-align:center}.section-title{font-family:"Playfair Display",serif;font-size:2.5rem;text-align:center;color:var(--dark);margin-bottom:3rem}.about{padding:6rem 0;background:var(--white)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}.about-content h2{font-family:"Playfair Display",serif;font-size:2.2rem;color:var(--dark);margin-bottom:1.5rem}.about-lead{font-size:1.1rem;color:var(--text);margin-bottom:1rem}.about-content p{color:var(--text-light);margin-bottom:1.5rem}.about-features{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.feature{display:flex;align-items:center;gap:.5rem;font-size:.95rem}.feature-icon{color:var(--accent);font-weight:700}.about-img-main{width:100%;height:500px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:12px}.menu-section{padding:6rem 0;background:var(--bg-light)}.menu-tabs{display:flex;justify-content:center;gap:1rem;margin-bottom:3rem}.menu-tab{background:var(--white);border:2px solid var(--border);padding:.75rem 1.5rem;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s}.menu-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}.menu-item{background:var(--white);padding:1.5rem;border-radius:12px;display:flex;justify-content:space-between;align-items:center;border:1px solid #e5e7eb;transition:all .3s}.menu-item:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.1)}.menu-item-info h3{font-family:"Playfair Display",serif;font-size:1.1rem;margin-bottom:.25rem}.menu-item-info p{color:var(--text-light);font-size:.9rem}.menu-item-price{font-family:"Playfair Display",serif;font-size:1.3rem;font-weight:700;color:var(--accent)}.contact{padding:6rem 0;background:var(--white)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}.contact-info h2{font-family:"Playfair Display",serif;font-size:2.2rem;color:var(--dark);margin:1rem 0}.contact-info>p{color:var(--text-light);margin-bottom:2rem}.info-items{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2rem}.info-item{display:flex;gap:1rem}.info-icon{font-size:1.5rem}.info-item strong{display:block;color:var(--dark);margin-bottom:.25rem}.info-item p{color:var(--text-light);font-size:.95rem}.btn-whatsapp{background:#25d366;color:#fff;padding:1rem 2rem;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;transition:all .3s}.btn-whatsapp:hover{background:#20bd5a;transform:translateY(-2px)}.map-container{border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.1)}.map-container iframe{display:block}.footer{background:var(--dark);padding:4rem 0 0;color:#fff}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.1)}.footer-logo{display:flex;align-items:center;gap:.5rem;font-family:"Playfair Display",serif;font-size:1.3rem;margin-bottom:1rem}.footer-brand p{color:rgba(255,255,255,.6);margin-bottom:1.5rem}.footer-links h4{margin-bottom:1rem;font-size:1rem}.footer-links p,.footer-links li{color:rgba(255,255,255,.6);font-size:.9rem;margin-bottom:.5rem;list-style:none}.footer-bottom{text-align:center;padding:1.5rem 0;color:rgba(255,255,255,.4);font-size:.85rem}.whatsapp-float{position:fixed;bottom:2rem;right:2rem;background:#25d366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s}.whatsapp-float:hover{transform:scale(1.1)}@media(max-width:992px){.nav-links{display:none}.btn-nav{display:none}.mobile-menu{display:block}.hero h1{font-size:2.5rem}.about-grid,.contact-grid{grid-template-columns:1fr}.menu-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}}@media(max-width:576px){.hero h1{font-size:2rem}.hero-buttons{flex-direction:column}}';
+
+      window.onscroll = () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); };
+      document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', e => { e.preventDefault(); const t = document.querySelector(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth' }); }); });
+      const mf = document.getElementById('mobileMenu'); const nl = document.querySelector('.nav-links');
+      if (mf) mf.addEventListener('click', () => { nl.classList.toggle('active'); mf.textContent = nl.classList.contains('active') ? '✕' : '☰'; });
+    }
+
+    function showMenuCategory(category) {
+      currentCategory = category;
+      const d = DATA;
+      const items = d.menu[category] || [];
+      
+      document.querySelectorAll('.menu-tab').forEach(t => {
+        t.classList.toggle('active', t.textContent.toLowerCase().includes(category) || t.onclick?.toString().includes(category));
+      });
+      
+      const tabs = document.querySelectorAll('.menu-tab');
+      const menuCategories = Object.keys(d.menu).filter(k => !['badge', 'title'].includes(k));
+      const catIndex = menuCategories.indexOf(category);
+      if (tabs[catIndex]) {
+        tabs.forEach(t => t.classList.remove('active'));
+        tabs[catIndex].classList.add('active');
+      }
+      
+      document.getElementById('menu-grid').innerHTML = items.map(item =>
+        '<div class="menu-item"><div class="menu-item-info"><h3>' + item.name + '</h3><p>' + item.description + '</p></div><div class="menu-item-price">' + item.price + '</div></div>'
+      ).join('');
+    }
+
+    function openReserva() {
+      document.getElementById('reserva-modal').style.display = 'flex';
+    }
+    function closeReserva() {
+      document.getElementById('reserva-modal').style.display = 'none';
+    }
+    function sendReserva() {
+      const fecha = document.getElementById('reserva-fecha').value;
+      const hora = document.getElementById('reserva-hora').value;
+      const personas = document.getElementById('reserva-personas').value;
+      if (!fecha && !hora && !personas) { alert('Completá al menos un dato'); return; }
+      let msg = 'Hola! Quiero hacer una reserva';
+      if (fecha) msg += '\n📆 Fecha: ' + fecha;
+      if (hora) msg += '\n🕐 Hora: ' + hora;
+      if (personas) msg += '\n👥 Personas: ' + personas;
+      msg += '\n\nGracias!';
+      const wa = DATA.whatsapp || '5492644456391';
+      window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), '_blank');
+      closeReserva();
+    }
+
+    render();
+  </script>
+</body>
+</html>
